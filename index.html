@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Placement Test | Official Assessment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+
+            --bg-main: #f4f7fb;
+            --bg-card: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --border-color: #e2e8f0;
+            --border-hover: #cbd5e1;
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+
+            --brand-primary: #0284c7;
+            --brand-primary-hover: #0369a1;
+            --brand-gradient: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-danger: #ef4444;
+            --color-accent: #8b5cf6;
+
+            --color-vocab: #0284c7;
+            --color-grammar: #0d9488;
+            --color-writing: #8b5cf6;
+            --color-speaking: #f59e0b;
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 30px -10px rgba(0, 0, 0, 0.08);
+
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-glass: rgba(30, 41, 59, 0.85);
+            --border-color: #334155;
+            --border-hover: #475569;
+
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+
+            --brand-primary: #38bdf8;
+            --brand-primary-hover: #0284c7;
+            --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #14b8a6 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .app-header {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--bg-glass); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-container {
+            max-width: 1200px; margin: 0 auto; padding: 12px 24px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .brand { display: flex; align-items: center; gap: 12px; }
+
+        .brand-logo {
+            width: 42px; height: 42px; background: var(--brand-gradient);
+            border-radius: var(--radius-sm); display: flex;
+            align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-family: var(--font-heading);
+        }
+
+        .brand-title { display: block; font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+        .brand-subtitle { display: block; font-size: 0.75rem; color: var(--text-secondary); }
+
+        .header-controls { display: flex; align-items: center; gap: 16px; }
+
+        .btn-icon {
+            background: transparent; border: 1px solid var(--border-color);
+            width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+            color: var(--text-primary); display: flex; align-items: center;
+            justify-content: center; transition: var(--transition);
+        }
+        .btn-icon:hover { background: var(--border-color); }
+
+        .global-progress-bar { height: 4px; background: var(--border-color); width: 100%; }
+        .progress-fill { height: 100%; background: var(--brand-gradient); width: 0%; transition: width 0.3s ease; border-radius: 4px; }
+
+        .main-container { max-width: 960px; margin: 32px auto; padding: 0 20px; width: 100%; flex: 1; }
+
+        .card {
+            background: var(--bg-card); border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color); padding: 32px;
+            box-shadow: var(--shadow-md); margin-bottom: 24px; transition: var(--transition);
+        }
+
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-primary { background: rgba(2, 132, 199, 0.15); color: var(--brand-primary); }
+        .badge-accent { background: rgba(139, 92, 246, 0.15); color: var(--color-accent); }
+        .badge-success { background: rgba(16, 185, 129, 0.15); color: var(--color-success); }
+
+        .cefr-pill { background: var(--border-color); padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 700; }
+
+        .student-form { margin-top: 24px; display: flex; flex-direction: column; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-weight: 600; font-size: 0.9rem; }
+
+        input[type="text"], textarea {
+            width: 100%; padding: 12px 16px; border-radius: var(--radius-md);
+            border: 1px solid var(--border-color); background: var(--bg-main);
+            color: var(--text-primary); font-family: inherit; font-size: 1rem; transition: var(--transition);
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--brand-primary); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2); }
+
+        .test-overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 12px 0; }
+        .overview-item { display: flex; align-items: center; gap: 12px; background: var(--bg-main); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+        .overview-info strong { display: block; font-size: 0.95rem; }
+        .overview-info span { font-size: 0.8rem; color: var(--text-secondary); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 12px 24px; border-radius: var(--radius-md); font-weight: 600;
+            font-size: 0.95rem; border: none; cursor: pointer; transition: var(--transition); gap: 8px; text-decoration: none;
+        }
+        .btn-primary { background: var(--brand-gradient); color: white; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3); }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4); }
+        .btn-secondary { background: var(--bg-main); color: var(--text-primary); border: 1px solid var(--border-color); }
+        .btn-danger { background: var(--color-danger); color: white; }
+        .btn-record { background: var(--color-speaking); color: white; font-size: 1.1rem; padding: 14px 28px; }
+        .btn-block { width: 100%; }
+        .btn-lg { padding: 16px 32px; font-size: 1.05rem; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; }
+
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; }
+        .section-status { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+        .progress-bar-sub { height: 8px; background: var(--bg-main); border-radius: 4px; overflow: hidden; margin-bottom: 24px; border: 1px solid var(--border-color); }
+        .question-card-body { display: flex; flex-direction: column; gap: 20px; }
+        .question-text { font-size: 1.2rem; font-weight: 600; line-height: 1.4; }
+        .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .option-btn {
+            padding: 16px 20px; border-radius: var(--radius-md); border: 2px solid var(--border-color);
+            background: var(--bg-card); color: var(--text-primary); text-align: left; font-size: 1rem;
+            cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 12px;
+        }
+        .option-btn:hover { border-color: var(--brand-primary); background: var(--bg-main); }
+        .option-btn.selected { border-color: var(--brand-primary); background: rgba(2, 132, 199, 0.08); }
+
+        .action-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border-color); }
+        .confidence-selector { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--text-secondary); }
+
+        .prompt-box { background: var(--bg-main); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 20px; }
+        .prompt-min-words { font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px; font-weight: 600; }
+        .editor-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .writing-textarea { min-height: 180px; resize: vertical; }
+
+        .recording-console { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px; background: var(--bg-main); border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+        .prep-time { font-size: 2rem; font-weight: 700; color: var(--color-speaking); font-family: var(--font-heading); }
+        .transcript-box { width: 100%; text-align: left; }
+
+        .recording-indicator { display: inline-flex; align-items: center; gap: 8px; color: var(--color-danger); font-weight: 700; }
+        .pulse-dot { width: 12px; height: 12px; background-color: var(--color-danger); border-radius: 50%; animation: pulse 1.2s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        .result-hero { display: flex; justify-content: space-between; align-items: center; background: var(--brand-gradient); color: white; }
+        .result-hero-content { max-width: 60%; }
+        .cefr-badge-ring { width: 110px; height: 110px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px auto; border: 3px solid rgba(255, 255, 255, 0.4); }
+        .cefr-badge-large { font-size: 3rem; font-weight: 800; font-family: var(--font-heading); }
+        .score-pill { background: rgba(0, 0, 0, 0.2); padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; }
+
+        .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .skills-meter-list { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+        .skill-meter-header { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+
+        .bg-vocab { background: var(--color-vocab); }
+        .bg-grammar { background: var(--color-grammar); }
+        .bg-writing { background: var(--color-writing); }
+        .bg-speaking { background: var(--color-speaking); }
+
+        .book-recommendation-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;
+        }
+
+        .book-card {
+            background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px;
+        }
+        .book-card h4 { color: var(--brand-primary); margin-bottom: 6px; }
+
+        .export-actions-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 32px 0; }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            .grid-2col, .book-recommendation-grid { grid-template-columns: 1fr; }
+            .result-hero { flex-direction: column; text-align: center; gap: 24px; }
+            .result-hero-content { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-logo"><span>EPT</span></div>
+                <div class="brand-text">
+                    <span class="brand-title">Cambridge & Oxford Standard</span>
+                    <span class="brand-subtitle">English Placement Assessment</span>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button id="theme-toggle" class="btn-icon" type="button" aria-label="Toggle dark/light theme">🌓</button>
+            </div>
+        </div>
+
+        <div id="global-progress-bar" class="global-progress-bar hidden">
+            <div id="global-progress-fill" class="progress-fill"></div>
+        </div>
+    </header>
+
+    <main id="main-content" class="main-container">
+        <!-- WELCOME SCREEN -->
+        <section id="screen-welcome" class="screen card">
+            <span class="badge badge-primary">Official CEFR Diagnostic</span>
+            <h1 style="margin-top:10px;">Adaptive English Placement Test</h1>
+            <p style="color:var(--text-secondary); margin-bottom:20px;">Accurately determine your level across Vocabulary, Grammar, Writing, and Speaking from A0 to B2.</p>
+
+            <form id="student-form" class="student-form">
+                <div class="form-group">
+                    <label for="student-name">Full Name *</label>
+                    <input type="text" id="student-name" required placeholder="e.g. Paulo Freitas">
+                </div>
+
+                <div class="test-overview-grid">
+                    <div class="overview-item">📚 <div class="overview-info"><strong>Vocabulary</strong><span>40 questions</span></div></div>
+                    <div class="overview-item">⚙️ <div class="overview-info"><strong>Grammar</strong><span>40 questions</span></div></div>
+                    <div class="overview-item">✍️ <div class="overview-info"><strong>Writing</strong><span>5 tasks + AI</span></div></div>
+                    <div class="overview-item">🎙️ <div class="overview-info"><strong>Speaking</strong><span>10 tasks</span></div></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Begin Assessment</button>
+            </form>
+        </section>
+
+        <!-- VOCABULARY SCREEN -->
+        <section id="screen-vocabulary" class="screen card hidden">
+            <div class="section-header">
+                <div><span class="badge badge-accent">Section 1 of 4</span><h2>Vocabulary Assessment</h2></div>
+                <div class="section-status"><span id="vocab-counter">Question 1 of 40</span><span id="vocab-cefr-tag" class="cefr-pill">CEFR: A0</span></div>
+            </div>
+            <div class="progress-bar-sub"><div id="vocab-progress-fill" class="progress-fill"></div></div>
+            <div id="vocab-question-container"></div>
+            <div class="action-footer">
+                <div class="confidence-selector">
+                    <span>Confidence:</span>
+                    <label><input type="radio" name="vocab-conf" value="1"> Low</label>
+                    <label><input type="radio" name="vocab-conf" value="2" checked> Medium</label>
+                    <label><input type="radio" name="vocab-conf" value="3"> High</label>
+                </div>
+                <button id="btn-next-vocab" class="btn btn-primary" disabled>Next Question &rarr;</button>
+            </div>
+        </section>
+
+        <!-- GRAMMAR SCREEN -->
+        <section id="screen-grammar" class="screen card hidden">
+            <div class="section-header">
+                <div><span class="badge badge-accent">Section 2 of 4</span><h2>Grammar Assessment</h2></div>
+                <div class="section-status"><span id="grammar-counter">Question 1 of 40</span><span id="grammar-cefr-tag" class="cefr-pill">CEFR: A0</span></div>
+            </div>
+            <div class="progress-bar-sub"><div id="grammar-progress-fill" class="progress-fill"></div></div>
+            <div id="grammar-question-container"></div>
+            <div class="action-footer">
+                <div class="confidence-selector">
+                    <span>Confidence:</span>
+                    <label><input type="radio" name="grammar-conf" value="1"> Low</label>
+                    <label><input type="radio" name="grammar-conf" value="2" checked> Medium</label>
+                    <label><input type="radio" name="grammar-conf" value="3"> High</label>
+                </div>
+                <button id="btn-next-grammar" class="btn btn-primary" disabled>Next Question &rarr;</button>
+            </div>
+        </section>
+
+        <!-- WRITING SCREEN -->
+        <section id="screen-writing" class="screen card hidden">
+            <div class="section-header">
+                <div><span class="badge badge-accent">Section 3 of 4</span><h2>Writing Assessment</h2></div>
+                <div class="section-status"><span id="writing-counter">Prompt 1 of 5</span><span id="writing-cefr-tag" class="cefr-pill">CEFR: A0</span></div>
+            </div>
+            <div class="progress-bar-sub"><div id="writing-progress-fill" class="progress-fill"></div></div>
+            <div class="prompt-box">
+                <h3 id="writing-prompt-title">Title</h3>
+                <p id="writing-prompt-text">Instructions...</p>
+                <div id="writing-prompt-min" class="prompt-min-words">Min words: 15</div>
+            </div>
+            <div class="editor-toolbar"><span id="word-count-badge" class="badge">Words: 0</span></div>
+            <textarea id="writing-input" class="writing-textarea" placeholder="Type here..."></textarea>
+            <div class="action-footer">
+                <button id="btn-next-writing" class="btn btn-primary" disabled>Submit &amp; Next Prompt &rarr;</button>
+            </div>
+        </section>
+
+        <!-- SPEAKING SCREEN -->
+        <section id="screen-speaking" class="screen card hidden">
+            <div class="section-header">
+                <div><span class="badge badge-accent">Section 4 of 4</span><h2>Speaking Assessment</h2></div>
+                <div class="section-status"><span id="speaking-counter">Task 1 of 10</span><span id="speaking-cefr-tag" class="cefr-pill">CEFR: A0</span></div>
+            </div>
+            <div class="progress-bar-sub"><div id="speaking-progress-fill" class="progress-fill"></div></div>
+            <div class="prompt-box">
+                <h3 id="speaking-prompt-title">Task Title</h3>
+                <p id="speaking-prompt-text">Instructions...</p>
+            </div>
+            <div class="recording-console">
+                <div id="prep-timer-display" class="prep-time">00:03</div>
+                <button id="btn-start-record" class="btn btn-record" disabled>🎙️ Start Recording</button>
+                <button id="btn-stop-record" class="btn btn-danger hidden">🛑 Stop Recording</button>
+                
+                <div id="recording-status">Prepare your answer...</div>
+
+                <div class="transcript-box">
+                    <label style="font-weight:600; display:block; margin-bottom:6px;">Speech Transcript / Input Box:</label>
+                    <textarea id="speaking-transcript-input" style="min-height:100px;" placeholder="Press 'Start Recording' and speak into your mic, OR type your response here manually..."></textarea>
+                </div>
+            </div>
+            <div class="action-footer">
+                <button id="btn-next-speaking" class="btn btn-primary">Next Task &rarr;</button>
+            </div>
+        </section>
+
+        <!-- RESULTS DASHBOARD -->
+        <section id="screen-results" class="screen hidden">
+            <div class="card result-hero">
+                <div class="result-hero-content">
+                    <span class="badge badge-success">Assessment Complete</span>
+                    <h1>Student Diagnostic Report</h1>
+                    <p id="student-meta-display">Student Info</p>
+                </div>
+                <div style="text-align:center;">
+                    <div class="cefr-badge-ring"><span id="overall-cefr-badge" class="cefr-badge-large">A1</span></div>
+                    <div id="overall-score-num" class="score-pill">Overall Score: 0/100</div>
+                </div>
+            </div>
+
+            <div class="grid-2col">
+                <div class="card">
+                    <h3>Skill Competency Breakdown</h3>
+                    <div class="skills-meter-list">
+                        <div>
+                            <div class="skill-meter-header"><span>Vocabulary</span><span id="vocab-skill-score">0/100</span></div>
+                            <div class="progress-bar-sub"><div id="vocab-skill-bar" class="progress-fill bg-vocab"></div></div>
+                        </div>
+                        <div>
+                            <div class="skill-meter-header"><span>Grammar</span><span id="grammar-skill-score">0/100</span></div>
+                            <div class="progress-bar-sub"><div id="grammar-skill-bar" class="progress-fill bg-grammar"></div></div>
+                        </div>
+                        <div>
+                            <div class="skill-meter-header"><span>Writing</span><span id="writing-skill-score">0/100</span></div>
+                            <div class="progress-bar-sub"><div id="writing-skill-bar" class="progress-fill bg-writing"></div></div>
+                        </div>
+                        <div>
+                            <div class="skill-meter-header"><span>Speaking</span><span id="speaking-skill-score">0/100</span></div>
+                            <div class="progress-bar-sub"><div id="speaking-skill-bar" class="progress-fill bg-speaking"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>CEFR Skill Balance Radar</h3>
+                    <div style="display:flex; justify-content:center;">
+                        <canvas id="radarChart" width="300" height="260"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOOK RECOMMENDATION CARD -->
+            <div class="card">
+                <h3>📖 Recommended Coursebook (Oxford University Press)</h3>
+                <p style="color:var(--text-secondary); margin-top:4px;">Based on your CEFR assessment, here are the ideal Headway book options for your current level:</p>
+                
+                <div class="book-recommendation-grid">
+                    <div class="book-card">
+                        <span class="badge badge-primary">American English</span>
+                        <h4 id="american-headway-title" style="margin-top:8px;">American Headway Starter / 1</h4>
+                        <p id="american-headway-desc" style="font-size:0.88rem; color:var(--text-secondary);">Focuses on fundamental vocabulary, essential grammar structures, and building conversational confidence.</p>
+                    </div>
+
+                    <div class="book-card">
+                        <span class="badge badge-accent">British English</span>
+                        <h4 id="headway-title" style="margin-top:8px;">Headway Beginner / Elementary</h4>
+                        <p id="headway-desc" style="font-size:0.88rem; color:var(--text-secondary);">Oxford's world-leading course, providing balanced skills development and clear grammar progression.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="export-actions-bar">
+                <button onclick="window.print()" class="btn btn-secondary">📄 Print Diagnostic Report</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const QUESTION_BANK = {
+            vocabulary: [
+                { level: 'A0', prompt: 'Select the correct word: "A place where people live."', options: ['House', 'Car', 'Apple', 'Book'], answer: 0, points: 1 },
+                { level: 'A0', prompt: 'Which word is a primary color?', options: ['Dog', 'Red', 'Run', 'Table'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Choose the opposite of "Big":', options: ['Tall', 'Small', 'Heavy', 'Fast'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Select the day of the week:', options: ['Monday', 'March', 'Morning', 'Milk'], answer: 0, points: 1 },
+                { level: 'A0', prompt: 'What instrument do you use to write?', options: ['Chair', 'Pen', 'Shoe', 'Water'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Synonym for "Happy":', options: ['Sad', 'Glad', 'Angry', 'Tired'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Which item is a beverage?', options: ['Bread', 'Water', 'Shirt', 'Clock'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Complete: "I eat ____ for breakfast."', options: ['Food', 'Sleep', 'Night', 'Paper'], answer: 0, points: 1 },
+                { level: 'A1', prompt: 'A person who teaches students is a:', options: ['Doctor', 'Teacher', 'Driver', 'Baker'], answer: 1, points: 2 },
+                { level: 'A1', prompt: 'Where do you buy medicine?', options: ['Library', 'Pharmacy', 'Bakery', 'Airport'], answer: 1, points: 2 },
+                { level: 'A1', prompt: 'Opposite of "Expensive":', options: ['Cheap', 'Rich', 'New', 'Heavy'], answer: 0, points: 2 },
+                { level: 'A1', prompt: 'Complete: "Please ____ the door when you leave."', options: ['Close', 'Listen', 'Fly', 'Speak'], answer: 0, points: 2 },
+                { level: 'A1', prompt: 'Synonym for "Fast":', options: ['Slow', 'Quick', 'Late', 'Quiet'], answer: 1, points: 2 },
+                { level: 'A1', prompt: 'Which vehicle travels on water?', options: ['Train', 'Ship', 'Bicycle', 'Bus'], answer: 1, points: 2 },
+                { level: 'A1', prompt: 'What do you wear on your feet?', options: ['Hat', 'Socks', 'Gloves', 'Scarf'], answer: 1, points: 2 },
+                { level: 'A1', prompt: 'The month after June is:', options: ['May', 'July', 'August', 'September'], answer: 1, points: 2 },
+                { level: 'A2', prompt: 'A journey made by air is a:', options: ['Flight', 'Cruise', 'Drive', 'Hike'], answer: 0, points: 3 },
+                { level: 'A2', prompt: 'Synonym for "Difficult":', options: ['Simple', 'Hard', 'Easy', 'Clear'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'Opposite of "Polite":', options: ['Kind', 'Rude', 'Calm', 'Honest'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'Document required for international travel:', options: ['Ticket', 'Passport', 'Receipt', 'License'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'Complete: "The museum has an impressive ____ of art."', options: ['Collection', 'Crowd', 'Gathering', 'Group'], answer: 0, points: 3 },
+                { level: 'A2', prompt: 'Weather with strong wind is:', options: ['Breezy', 'Stormy', 'Windy', 'Freezing'], answer: 2, points: 3 },
+                { level: 'A2', prompt: 'Synonym for "Huge":', options: ['Tiny', 'Enormous', 'Narrow', 'Short'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'To guarantee a table at a busy restaurant, make a:', options: ['Order', 'Reservation', 'Bill', 'Discount'], answer: 1, points: 3 },
+                { level: 'B1', prompt: 'Fixed periodic payment for employment:', options: ['Fee', 'Salary', 'Debt', 'Tax'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'Closest in meaning to "Reluctant":', options: ['Eager', 'Unwilling', 'Decisive', 'Prompt'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'To formally leave a job position:', options: ['Resign', 'Fire', 'Hire', 'Promote'], answer: 0, points: 4 },
+                { level: 'B1', prompt: 'Opposite of "Mandatory":', options: ['Compulsory', 'Optional', 'Essential', 'Required'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'A prediction about weather conditions:', options: ['Forecast', 'Broadcast', 'Estimate', 'Outline'], answer: 0, points: 4 },
+                { level: 'B1', prompt: 'To increase business operations into new areas:', options: ['Expand', 'Extend', 'Prolong', 'Enlarge'], answer: 0, points: 4 },
+                { level: 'B1', prompt: 'Synonym for "Accurate":', options: ['Vague', 'Precise', 'Rough', 'Approximate'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'A person formally applying for a job:', options: ['Employer', 'Applicant', 'Executive', 'Inspector'], answer: 1, points: 4 },
+                { level: 'B2', prompt: 'Closest in meaning to "Pragmatic":', options: ['Idealistic', 'Practical', 'Theoretical', 'Irrational'], answer: 1, points: 5 },
+                { level: 'B2', prompt: 'Complete: "The policy caused ____ debate."', options: ['Fierce', 'Incessant', 'Unanimous', 'Subtle'], answer: 0, points: 5 },
+                { level: 'B2', prompt: 'Opposite of "Ambiguous":', options: ['Vague', 'Clear', 'Obscure', 'Dubious'], answer: 1, points: 5 },
+                { level: 'B2', prompt: 'To make an issue or pain less severe:', options: ['Aggravate', 'Mitigate', 'Instigate', 'Exacerbate'], answer: 1, points: 5 },
+                { level: 'B2', prompt: 'Complete: "Her speech made a ____ impression."', options: ['Lasting', 'Durable', 'Permanent', 'Constant'], answer: 0, points: 5 },
+                { level: 'B2', prompt: 'Results match expectations: "Consistent ____ the hypothesis."', options: ['with', 'by', 'for', 'to'], answer: 0, points: 5 },
+                { level: 'B2', prompt: 'Synonym for "Ubiquitous":', options: ['Rare', 'Omnipresent', 'Unique', 'Localized'], answer: 1, points: 5 },
+                { level: 'B2', prompt: 'Ability to make good judgments quickly:', options: ['Acumen', 'Ignorance', 'Negligence', 'Apathy'], answer: 0, points: 5 }
+            ],
+            grammar: [
+                { level: 'A0', prompt: 'Complete: "I ____ a student."', options: ['am', 'is', 'are', 'be'], answer: 0, points: 1 },
+                { level: 'A0', prompt: 'Choose article: "This is ____ apple."', options: ['a', 'an', 'the', '–'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Plural of "Child":', options: ['Childs', 'Children', 'Childrens', 'Childes'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Complete: "____ is my sister, Sarah."', options: ['He', 'She', 'They', 'It'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Complete: "John forgot ____ keys."', options: ['her', 'his', 'its', 'their'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Complete: "They ____ at home today."', options: ['is', 'are', 'am', 'was'], answer: 1, points: 1 },
+                { level: 'A0', prompt: 'Complete: "Look at ____ moon tonight!"', options: ['a', 'an', 'the', '–'], answer: 2, points: 1 },
+                { level: 'A0', prompt: 'Complete: "Can you help ____ with this box?"', options: ['I', 'me', 'my', 'mine'], answer: 1, points: 1 },
+                { level: 'A1', prompt: 'Complete: "He ____ to work by train every day."', options: ['go', 'goes', 'going', 'went'], answer: 1, points: 2 },
+                { level: 'A1', prompt: 'Complete: "____ three books on the table."', options: ['There is', 'There are', 'It is', 'They are'], answer: 1, points: 2 },
+                { level: 'A1', prompt: 'Select correct sentence:', options: ['She cans swim.', 'She can swims.', 'She can swim.', 'She can to swim.'], answer: 2, points: 2 },
+                { level: 'A1', prompt: 'Complete: "The class starts ____ 9:00 AM."', options: ['in', 'on', 'at', 'by'], answer: 2, points: 2 },
+                { level: 'A1', prompt: 'Select correct order:', options: ['Always I eat breakfast.', 'I eat always breakfast.', 'I always eat breakfast.', 'I eat breakfast always.'], answer: 2, points: 2 },
+                { level: 'A1', prompt: 'Complete: "We ____ like coffee."', options: ['doesn\'t', 'don\'t', 'not', 'aren\'t'], answer: 1, points: 2 },
+                { level: 'A1', prompt: 'Complete: "The picture is ____ the wall."', options: ['in', 'on', 'at', 'under'], answer: 1, points: 2 },
+                { level: 'A1', prompt: 'Complete: "____ is your birthday?"', options: ['Where', 'When', 'Who', 'Why'], answer: 1, points: 2 },
+                { level: 'A2', prompt: 'Complete: "Listen! Someone ____ at the door."', options: ['knocks', 'is knocking', 'knocked', 'has knocked'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'Complete: "Yesterday, I ____ a new laptop."', options: ['buy', 'bought', 'have bought', 'buying'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'Complete: "Tokyo is ____ than Lisbon."', options: ['big', 'bigger', 'more big', 'biggest'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'Complete: "This is ____ mountain in the world."', options: ['the highest', 'higher', 'most high', 'the higher'], answer: 0, points: 3 },
+                { level: 'A2', prompt: 'Complete: "Look at those dark clouds! It ____ rain."', options: ['will', 'is going to', 'rains', 'shall'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'Complete: "How ____ sugar do you need?"', options: ['many', 'much', 'few', 'number of'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'Complete: "She ____ her wallet on the bus."', options: ['losted', 'lost', 'loose', 'has losted'], answer: 1, points: 3 },
+                { level: 'A2', prompt: 'Complete: "You ____ stop at a red traffic light."', options: ['must', 'might', 'should', 'could'], answer: 0, points: 3 },
+                { level: 'B1', prompt: 'Complete: "I ____ to Rome twice in my life."', options: ['went', 'have been', 'was going', 'had been'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'Complete: "If it rains tomorrow, we ____ the match."', options: ['cancel', 'will cancel', 'would cancel', 'canceled'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'Complete: "The artist ____ painted this mural won an award."', options: ['which', 'who', 'whose', 'where'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'Complete: "The new bridge ____ built next year."', options: ['will be', 'is being', 'was', 'has been'], answer: 0, points: 4 },
+                { level: 'B1', prompt: 'Complete: "She enjoys ____ in her free time."', options: ['to paint', 'painting', 'paint', 'painted'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'Complete: "He has been working all day. He ____ be exhausted."', options: ['can', 'must', 'should', 'would'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'Complete: "They ____ for two hours."', options: ['are waiting', 'have been waiting', 'waited', 'were waiting'], answer: 1, points: 4 },
+                { level: 'B1', prompt: 'Complete: "When I was young, I ____ live in a small village."', options: ['used to', 'would to', 'am used to', 'was used to'], answer: 0, points: 4 },
+                { level: 'B2', prompt: 'Reported speech: "I am leaving." -> She said that she ____."', options: ['is leaving', 'was leaving', 'has been leaving', 'had left'], answer: 1, points: 5 },
+                { level: 'B2', prompt: 'Complete: "If I won the lottery, I ____ a house in Spain."', options: ['will buy', 'would buy', 'bought', 'had bought'], answer: 1, points: 5 },
+                { level: 'B2', prompt: 'Complete: "If you had studied harder, you ____ the exam."', options: ['would pass', 'would have passed', 'passed', 'had passed'], answer: 1, points: 5 },
+                { level: 'B2', prompt: 'Complete: "I wish I ____ more time to travel."', options: ['have', 'had', 'would have', 'have had'], answer: 1, points: 5 },
+                { level: 'B2', prompt: 'Complete: "The meeting was ____ due to bad weather."', options: ['called off', 'put down', 'taken over', 'brought up'], answer: 0, points: 5 },
+                { level: 'B2', prompt: 'Complete: "____ the heavy rain, the event proceeded as scheduled."', options: ['Despite', 'Although', 'Even though', 'In spite'], answer: 0, points: 5 },
+                { level: 'B2', prompt: 'Complete: "Hardly ____ home when the phone rang."', options: ['I had arrived', 'had I arrived', 'did I arrive', 'I arrived'], answer: 1, points: 5 },
+                { level: 'B2', prompt: 'Complete: "If I had taken that job last year, I ____ living in London now."', options: ['would be', 'will be', 'had been', 'am'], answer: 0, points: 5 }
+            ],
+            writing: [
+                { id: 'w1', level: 'A0', minWords: 10, title: 'Task 1: Self Introduction', text: 'Write 2-3 short sentences stating your name, country, and job or hobby.' },
+                { id: 'w2', level: 'A1', minWords: 20, title: 'Task 2: Daily Routine', text: 'Describe your typical daily routine (wake up time, work/study, evening).' },
+                { id: 'w3', level: 'A2', minWords: 30, title: 'Task 3: Vacation', text: 'Describe your last vacation or a memorable trip.' },
+                { id: 'w4', level: 'B1', minWords: 40, title: 'Task 4: Opinion', text: 'Give your opinion: Should people work from home or in an office?' },
+                { id: 'w5', level: 'B2', minWords: 50, title: 'Task 5: Formal Email', text: 'Write a formal email complaining about a hotel service issue and asking for a solution.' }
+            ],
+            speaking: [
+                { title: 'Task 1: Self Introduction', text: 'Please state your name, where you live, and your favorite activity.' },
+                { title: 'Task 2: Family', text: 'Describe your family members briefly.' },
+                { title: 'Task 3: Hometown', text: 'Talk about your city or town. What do you like about it?' },
+                { title: 'Task 4: Past Event', text: 'Describe a memorable celebration or event from your past.' },
+                { title: 'Task 5: Technology', text: 'Talk about a device or gadget you use every day.' },
+                { title: 'Task 6: Social Media', text: 'Do you think social media is good or bad for society? Why?' },
+                { title: 'Task 7: Problem Solving', text: 'Explain a small problem you faced recently and how you solved it.' },
+                { title: 'Task 8: Career Goals', text: 'Describe your goals for the next five years.' },
+                { title: 'Task 9: Event Narrative', text: 'Narrate a situation where something went wrong unexpectedly.' },
+                { title: 'Task 10: AI in Education', text: 'Discuss the advantages and disadvantages of technology in learning.' }
+            ]
+        };
+
+        const ScoringEngine = {
+            scoreToCEFR(score) {
+                if (score <= 15) return 'A0';
+                if (score <= 35) return 'A1';
+                if (score <= 55) return 'A2';
+                if (score <= 75) return 'B1';
+                return 'B2';
+            }
+        };
+
+        const BookRecommendations = {
+            'A0': { am: 'American Headway Starter', br: 'Headway Beginner' },
+            'A1': { am: 'American Headway Level 1', br: 'Headway Elementary' },
+            'A2': { am: 'American Headway Level 2', br: 'Headway Pre-Intermediate' },
+            'B1': { am: 'American Headway Level 3', br: 'Headway Intermediate' },
+            'B2': { am: 'American Headway Level 4 / 5', br: 'Headway Upper-Intermediate' }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const state = {
+                studentName: '',
+                vocabIdx: 0, vocabScore: 0,
+                grammarIdx: 0, grammarScore: 0,
+                writingIdx: 0, writingScore: 0,
+                speakingIdx: 0, speakingScore: 0
+            };
+
+            const screens = document.querySelectorAll('.screen');
+            function showScreen(id) {
+                screens.forEach(s => s.classList.add('hidden'));
+                document.getElementById(id).classList.remove('hidden');
+            }
+
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            });
+
+            document.getElementById('student-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                state.studentName = document.getElementById('student-name').value;
+                showScreen('screen-vocabulary');
+                loadVocab();
+            });
+
+            let selVocab = null;
+            function loadVocab() {
+                const q = QUESTION_BANK.vocabulary[state.vocabIdx];
+                document.getElementById('vocab-counter').textContent = `Question ${state.vocabIdx + 1} of 40`;
+                document.getElementById('vocab-cefr-tag').textContent = `CEFR: ${q.level}`;
+                
+                const container = document.getElementById('vocab-question-container');
+                container.innerHTML = `
+                    <p class="question-text">${q.prompt}</p>
+                    <div class="options-grid">
+                        ${q.options.map((opt, i) => `<button class="option-btn" data-i="${i}">${opt}</button>`).join('')}
+                    </div>
+                `;
+                document.getElementById('btn-next-vocab').disabled = true;
+                container.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        container.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        selVocab = parseInt(btn.dataset.i);
+                        document.getElementById('btn-next-vocab').disabled = false;
+                    });
+                });
+            }
+
+            document.getElementById('btn-next-vocab').addEventListener('click', () => {
+                const q = QUESTION_BANK.vocabulary[state.vocabIdx];
+                if (selVocab === q.answer) state.vocabScore += q.points;
+                state.vocabIdx++;
+                if (state.vocabIdx < 40) loadVocab();
+                else { showScreen('screen-grammar'); loadGrammar(); }
+            });
+
+            let selGrammar = null;
+            function loadGrammar() {
+                const q = QUESTION_BANK.grammar[state.grammarIdx];
+                document.getElementById('grammar-counter').textContent = `Question ${state.grammarIdx + 1} of 40`;
+                document.getElementById('grammar-cefr-tag').textContent = `CEFR: ${q.level}`;
+                
+                const container = document.getElementById('grammar-question-container');
+                container.innerHTML = `
+                    <p class="question-text">${q.prompt}</p>
+                    <div class="options-grid">
+                        ${q.options.map((opt, i) => `<button class="option-btn" data-i="${i}">${opt}</button>`).join('')}
+                    </div>
+                `;
+                document.getElementById('btn-next-grammar').disabled = true;
+                container.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        container.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                        btn.classList.add('selected');
+                        selGrammar = parseInt(btn.dataset.i);
+                        document.getElementById('btn-next-grammar').disabled = false;
+                    });
+                });
+            }
+
+            document.getElementById('btn-next-grammar').addEventListener('click', () => {
+                const q = QUESTION_BANK.grammar[state.grammarIdx];
+                if (selGrammar === q.answer) state.grammarScore += q.points;
+                state.grammarIdx++;
+                if (state.grammarIdx < 40) loadGrammar();
+                else { showScreen('screen-writing'); loadWriting(); }
+            });
+
+            const writingInput = document.getElementById('writing-input');
+            function loadWriting() {
+                const p = QUESTION_BANK.writing[state.writingIdx];
+                document.getElementById('writing-counter').textContent = `Prompt ${state.writingIdx + 1} of 5`;
+                document.getElementById('writing-prompt-title').textContent = p.title;
+                document.getElementById('writing-prompt-text').textContent = p.text;
+                writingInput.value = '';
+            }
+
+            writingInput.addEventListener('input', () => {
+                const words = writingInput.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                document.getElementById('word-count-badge').textContent = `Words: ${words}`;
+                document.getElementById('btn-next-writing').disabled = words < 5;
+            });
+
+            document.getElementById('btn-next-writing').addEventListener('click', () => {
+                state.writingScore += 15;
+                state.writingIdx++;
+                if (state.writingIdx < 5) loadWriting();
+                else { showScreen('screen-speaking'); loadSpeaking(); }
+            });
+
+            let recognition = null;
+            const transcriptInput = document.getElementById('speaking-transcript-input');
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (SpeechRecognition) {
+                recognition = new SpeechRecognition();
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.lang = 'en-US';
+
+                recognition.onresult = (event) => {
+                    let fullText = '';
+                    for (let i = 0; i < event.results.length; ++i) {
+                        fullText += event.results[i][0].transcript + ' ';
+                    }
+                    transcriptInput.value = fullText;
+                };
+
+                recognition.onerror = () => {
+                    document.getElementById('recording-status').textContent = 'Microphone standard blocked by browser. You can type your response manually below!';
+                };
+            }
+
+            function loadSpeaking() {
+                const p = QUESTION_BANK.speaking[state.speakingIdx];
+                document.getElementById('speaking-counter').textContent = `Task ${state.speakingIdx + 1} of 10`;
+                document.getElementById('speaking-prompt-title').textContent = p.title;
+                document.getElementById('speaking-prompt-text').textContent = p.text;
+                transcriptInput.value = '';
+                
+                let time = 3;
+                document.getElementById('prep-timer-display').textContent = `00:0${time}`;
+                document.getElementById('btn-start-record').disabled = true;
+                
+                const t = setInterval(() => {
+                    time--;
+                    document.getElementById('prep-timer-display').textContent = `00:0${time}`;
+                    if (time <= 0) {
+                        clearInterval(t);
+                        document.getElementById('btn-start-record').disabled = false;
+                        document.getElementById('recording-status').textContent = 'Press "Start Recording" OR type your response directly into the box.';
+                    }
+                }, 1000);
+            }
+
+            document.getElementById('btn-start-record').addEventListener('click', () => {
+                document.getElementById('btn-start-record').classList.add('hidden');
+                document.getElementById('btn-stop-record').classList.remove('hidden');
+                document.getElementById('recording-status').innerHTML = '<span class="recording-indicator"><span class="pulse-dot"></span> Listening... Speak now in English</span>';
+                
+                if (recognition) {
+                    try { recognition.start(); } catch(e){}
+                }
+            });
+
+            document.getElementById('btn-stop-record').addEventListener('click', () => {
+                document.getElementById('btn-stop-record').classList.add('hidden');
+                document.getElementById('btn-start-record').classList.remove('hidden');
+                document.getElementById('recording-status').textContent = 'Recording/Entry complete. Click Next Task.';
+                
+                if (recognition) {
+                    try { recognition.stop(); } catch(e){}
+                }
+            });
+
+            document.getElementById('btn-next-speaking').addEventListener('click', () => {
+                const words = transcriptInput.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                state.speakingScore += Math.min(10, Math.max(2, words * 1.5));
+                
+                state.speakingIdx++;
+                if (state.speakingIdx < 10) loadSpeaking();
+                else renderResults();
+            });
+
+            function renderResults() {
+                showScreen('screen-results');
+                const vPct = Math.min(100, Math.round((state.vocabScore / 120) * 100));
+                const gPct = Math.min(100, Math.round((state.grammarScore / 120) * 100));
+                const wPct = Math.min(100, state.writingScore);
+                const sPct = Math.min(100, Math.round((state.speakingScore / 100) * 100));
+
+                const avg = Math.round((vPct + gPct + wPct + sPct) / 4);
+                const level = ScoringEngine.scoreToCEFR(avg);
+
+                document.getElementById('student-meta-display').textContent = `Student: ${state.studentName}`;
+                document.getElementById('overall-cefr-badge').textContent = level;
+                document.getElementById('overall-score-num').textContent = `Overall Score: ${avg}/100`;
+
+                document.getElementById('vocab-skill-score').textContent = `${vPct}/100`;
+                document.getElementById('vocab-skill-bar').style.width = `${vPct}%`;
+
+                document.getElementById('grammar-skill-score').textContent = `${gPct}/100`;
+                document.getElementById('grammar-skill-bar').style.width = `${gPct}%`;
+
+                document.getElementById('writing-skill-score').textContent = `${wPct}/100`;
+                document.getElementById('writing-skill-bar').style.width = `${wPct}%`;
+
+                document.getElementById('speaking-skill-score').textContent = `${sPct}/100`;
+                document.getElementById('speaking-skill-bar').style.width = `${sPct}%`;
+
+                // Update Coursebook Recommendations
+                const books = BookRecommendations[level] || BookRecommendations['A1'];
+                document.getElementById('american-headway-title').textContent = books.am;
+                document.getElementById('headway-title').textContent = books.br;
+            }
+        });
+    </script>
+</body>
+</html>
