@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1d">
+<meta name="description" content="English Lab A1/A2 — curso interativo com 24 aulas, prática guiada e preparação CEFR.">
+<title>English Lab | Carregando curso</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 0,#292052,transparent 42%),#080d17;color:#f8fafc;font:15px/1.6 Inter,system-ui,sans-serif;padding:24px}.loader{width:min(520px,100%);background:#111a2d;border:1px solid #344668;border-radius:22px;padding:28px;box-shadow:0 25px 70px #0008}.mark{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#8b5cf6,#3b82f6);font-weight:950;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:.17em;color:#c4b5fd;font-weight:900}.loader h1{font-size:29px;line-height:1.1;margin:8px 0}.loader p{color:#aebbd0;font-size:13px}.track{height:8px;background:#24334d;border-radius:20px;overflow:hidden;margin-top:20px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#5ed6e6);transition:width .2s}.status{font-size:11px;color:#cbd5e1;margin-top:8px}.error{color:#fda4af}
+</style>
+</head>
+<body>
+<div class="loader" role="status" aria-live="polite">
+  <div class="mark">EL</div><div class="eyebrow">PERSONALIZED ENGLISH PROGRAM</div>
+  <h1>Preparing your English Lab</h1>
+  <p>Carregando as aulas, exercícios interativos e áudios. Esta etapa acontece automaticamente.</p>
+  <div class="track"><div class="bar" id="bar"></div></div>
+  <div class="status" id="status">Preparando arquivos…</div>
+</div>
+<script>
+(async()=>{
+ const files=["app-part-01.txt","app-part-02.txt","app-part-03.txt","app-part-04.txt","app-part-05.txt","app-part-06.txt","app-part-07.txt","app-part-08.txt","app-part-09.txt"];
+ const chunks=[];
+ const bar=document.getElementById("bar"),status=document.getElementById("status");
+ try{
+  for(let i=0;i<files.length;i++){
+   status.textContent=`Carregando parte ${i+1} de ${files.length}…`;
+   const response=await fetch(files[i],{cache:"no-store"});
+   if(!response.ok)throw new Error(`Não foi possível carregar ${files[i]} (HTTP ${response.status}).`);
+   chunks.push(await response.text());
+   bar.style.width=Math.round((i+1)/files.length*100)+"%";
+  }
+  const html=chunks.join("");
+  if(!/^<!doctype html>/i.test(html.trimStart()))throw new Error("Os arquivos do curso estão incompletos ou fora de ordem.");
+  document.open();document.write(html);document.close();
+ }catch(error){
+  status.className="status error";
+  status.textContent=error.message+" Verifique se todos os arquivos app-part-01.txt a app-part-09.txt estão no mesmo diretório do index.html.";
+ }
+})();
+</script>
+</body>
+</html>
